@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FacultyConnect | Department of CSE — NIET</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    /* Navigation Bar */
+    header {
+      background-color: #0d2b45;
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 12px;
+      font-weight: normal;
+      color: #cbd5e1;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      transition: background-color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background-color: #1b6584;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0d2b45 0%, #165a78 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 64px 20px;
+    }
+
+    .hero h1 {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #e2e8f0;
+      margin-bottom: 22px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: #ffffff;
+      color: #0d2b45;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .btn-primary:hover {
+      background-color: #e2e8f0;
+    }
+
+    /* Common Section Layout */
+    .section {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 26px;
+      color: #0d2b45;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 28px;
+      color: #475569;
+    }
+
+    .alt-bg {
+      background-color: #eef3f8;
+      border-top: 1px solid #dbe4ee;
+      border-bottom: 1px solid #dbe4ee;
+    }
+
+    /* Sitemap & Featured Profile Card */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .sitemap-list {
+      list-style: none;
+      padding-left: 8px;
+    }
+
+    .sitemap-list li {
+      margin: 6px 0;
+    }
+
+    .sitemap-list ul {
+      list-style: circle;
+      margin-left: 24px;
+      margin-top: 4px;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .photo-placeholder {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background-color: #cbd5e1;
+      border: 2px solid #0d2b45;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #0d2b45;
+      flex-shrink: 0;
+    }
+
+    /* Filter & Faculty Cards */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-bar input {
+      padding: 8px 12px;
+      width: 280px;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      font-size: 15px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border: 1px solid #0d2b45;
+      background-color: #ffffff;
+      color: #0d2b45;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background-color: #0d2b45;
+      color: #ffffff;
+    }
+
+    .faculty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .faculty-card {
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 22px 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+      border-top: 4px solid #165a78;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background-color: #165a78;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .faculty-card h3 {
+      color: #0d2b45;
+      margin-bottom: 4px;
+    }
+
+    .role-badge {
+      display: inline-block;
+      background-color: #e0f2fe;
+      color: #0369a1;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .faculty-card p {
+      font-size: 14px;
+      margin: 4px 0;
+    }
+
+    /* Tables & Lists */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #ffffff;
+    }
+
+    th,
+    td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background-color: #0d2b45;
+      color: #ffffff;
+    }
+
+    .pub-list,
+    .grant-list {
+      margin-left: 20px;
+      margin-top: 10px;
+    }
+
+    .pub-list li,
+    .grant-list li {
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 24px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #0d2b45;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      font-size: 15px;
+    }
+
+    .btn-submit {
+      background-color: #0d2b45;
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      background-color: #165a78;
+    }
+
+    #formFeedback {
+      margin-top: 12px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    footer {
+      background-color: #0d2b45;
+      color: #ffffff;
+      text-align: center;
+      padding: 16px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 26px;
+      }
+
+      .nav-container {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header id="home">
+    <div class="nav-container">
+      <div class="brand">
+        FacultyConnect
+        <span>Department of Computer Science &amp; Engineering | NIET</span>
+      </div>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#faculty">Faculty Profiles</a></li>
+          <li><a href="#research">Research &amp; Publications</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <h1>Welcome to Faculty Profile Website</h1>
+    <p>Know More About Our Experienced Faculty Members — Qualifications, Teaching, Research &amp; Contact in One Place</p>
+    <a href="#faculty" class="btn-primary">Explore Faculty</a>
+  </section>
+
+  <!-- About Us & Sitemap / Sample Detailed Profile -->
+  <section id="about" class="section">
+    <h2 class="section-title">About Us &amp; Portal Overview</h2>
+    <p class="section-subtitle">
+      Our Faculty Profile Website provides information about teachers, their qualifications, experience, courses taught, research publications, and academic achievements in one organized place (Aligned with SDG 4: Quality Education).
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Website Sitemap</h3>
+        <ul class="sitemap-list">
+          <li><strong>Home</strong></li>
+          <li><strong>About Us</strong></li>
+          <li><strong>Faculty Profiles</strong>
+            <ul>
+              <li>Professor</li>
+              <li>Associate Professor</li>
+              <li>Assistant Professor</li>
+            </ul>
+          </li>
+          <li><strong>Research &amp; Publications</strong></li>
+          <li><strong>Contact Us</strong></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="profile-header">
+          <div class="photo-placeholder">150×150</div>
+          <div>
+            <h3>Dr. Rajesh Sharma</h3>
+            <p><strong>Designation:</strong> Associate Professor</p>
+            <p><strong>Qualification:</strong> Ph.D. in Computer Science, M.Tech</p>
+            <p><strong>Research Area:</strong> Machine Learning, Data Mining, Wireless Networks</p>
+            <p><strong>Email:</strong> rajesh.sharma@example.edu | <strong>Office:</strong> Room 204, CS Block</p>
+          </div>
+        </div>
+        <h4>Biography</h4>
+        <p style="font-size: 14px; color: #334155;">
+          Dr. Rajesh Sharma has over 12 years of teaching and research experience in Computer Science and actively guides undergraduate, postgraduate, and research scholars in machine learning and intelligent systems.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Faculty Profiles Directory -->
+  <section id="faculty" class="section alt-bg">
+    <h2 class="section-title">Our Faculty Members</h2>
+    <p class="section-subtitle">Filter faculty members by designation or search by name, qualification, experience, or subject.</p>
+
+    <div class="filter-bar">
+      <input type="text" id="facultySearch" placeholder="Search faculty by name, qualification, subject..." />
+      <button type="button" class="filter-btn active" data-role="all">All</button>
+      <button type="button" class="filter-btn" data-role="Professor">Professor</button>
+      <button type="button" class="filter-btn" data-role="Associate Professor">Associate Professor</button>
+      <button type="button" class="filter-btn" data-role="Assistant Professor">Assistant Professor</button>
+    </div>
+
+    <div class="faculty-grid" id="facultyGrid">
+      <article class="faculty-card" data-role="Professor">
+        <div class="avatar">AK</div>
+        <h3>Dr. A. Kumar</h3>
+        <span class="role-badge">Professor</span>
+        <p><strong>Qualification:</strong> Ph.D. in Computer Science</p>
+        <p><strong>Experience:</strong> 12 Years</p>
+        <p><strong>Subject:</strong> Programming</p>
+      </article>
+
+      <article class="faculty-card" data-role="Associate Professor">
+        <div class="avatar">SP</div>
+        <h3>Ms. S. Patel</h3>
+        <span class="role-badge">Associate Professor</span>
+        <p><strong>Qualification:</strong> M.Tech in CSE</p>
+        <p><strong>Experience:</strong> 8 Years</p>
+        <p><strong>Subject:</strong> Web Technology</p>
+      </article>
+
+      <article class="faculty-card" data-role="Assistant Professor">
+        <div class="avatar">RM</div>
+        <h3>Mr. R. Mehta</h3>
+        <span class="role-badge">Assistant Professor</span>
+        <p><strong>Qualification:</strong> M.Tech in IT</p>
+        <p><strong>Experience:</strong> 5 Years</p>
+        <p><strong>Subject:</strong> Artificial Intelligence</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Courses Taught, Research Publications & Funded Research Projects -->
+  <section id="research" class="section">
+    <h2 class="section-title">Courses Taught, Research &amp; Publications</h2>
+    <p class="section-subtitle">Structured academic teaching records, recent publications, and funded research initiatives.</p>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <h3>Courses Taught</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Course Code</th>
+              <th>Course Title</th>
+              <th>Semester</th>
+              <th>Level</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CS-301</td>
+              <td>Data Structures and Algorithms</td>
+              <td>Autumn / Odd</td>
+              <td>Undergraduate</td>
+            </tr>
+            <tr>
+              <td>CS-405</td>
+              <td>Machine Learning Fundamentals</td>
+              <td>Spring / Even</td>
+              <td>Undergraduate</td>
+            </tr>
+            <tr>
+              <td>CS-702</td>
+              <td>Advanced Data Mining</td>
+              <td>Autumn / Odd</td>
+              <td>Postgraduate / Research</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Research Publications</h3>
+        <input
+          type="text"
+          id="pubSearch"
+          placeholder="Search paper title or year (e.g., 2024)..."
+          style="width: 100%; padding: 7px 10px; margin-top: 8px; border: 1px solid #94a3b8; border-radius: 4px;"
+        />
+        <ul class="pub-list" id="pubList">
+          <li>R. Sharma, A. Verma (2024). "Traffic Flow Prediction using Deep Recurrent Networks", <em>IEEE Transactions on Intelligent Transportation Systems</em>, Vol. 25, Issue 3.</li>
+          <li>S. Gupta, R. Sharma (2023). "Energy Efficient Routing Protocol for Wireless Sensor Networks", <em>Journal of Network and Computer Applications</em>, Vol. 110.</li>
+          <li>R. Sharma, K. Kumar (2022). "An Overview of Anomaly Detection in IoT Devices", <em>International Conference on Cloud Computing (ICCC)</em>.</li>
+          <li>M. Singh, R. Sharma (2020). "Privacy Preserving Data Mining: A Survey", <em>International Journal of Computer Applications</em>, Vol. 178.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Funded Research Projects</h3>
+        <ul class="grant-list">
+          <li>
+            <strong>Core Research Grant (2022 – 2025):</strong> "Development of Smart Agriculture Monitoring System using Edge Computing." <em>(Sanctioned Amount: ₹28.5 Lakhs)</em>
+          </li>
+          <li>
+            <strong>Institutional Seed Grant (2018 – 2020):</strong> "Performance Analysis of Machine Learning Models on Low-Power IoT Devices." <em>(Completed, Budget: ₹3.5 Lakhs)</em>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Leave a Message -->
+  <section id="contact" class="section alt-bg">
+    <h2 class="section-title">Contact / Leave a Message</h2>
+    <p class="section-subtitle">Email: faculty@example.com | Department: Computer Science and Engineering</p>
+
+    <form id="contactForm" class="contact-form" novalidate>
+      <div class="form-group">
+        <label for="yourName">Your Name:</label>
+        <input type="text" id="yourName" name="yourName" placeholder="Enter your full name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="yourEmail">Your Email:</label>
+        <input type="email" id="yourEmail" name="yourEmail" placeholder="Enter your email address" required />
+      </div>
+
+      <div class="form-group">
+        <label for="yourMessage">Message:</label>
+        <textarea id="yourMessage" name="yourMessage" rows="4" placeholder="Write your message or request for appointment..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Send Message</button>
+      <p id="formFeedback" role="status"></p>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>FacultyConnect | Web Designing PBL Project (DMICSE0152) — NIET Greater Noida</p>
+  </footer>
+
+  <script>
+    // 1. Faculty Role Filter & Live Keyword Search
+    const facultySearch = document.getElementById("facultySearch");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const facultyCards = document.querySelectorAll(".faculty-card");
+    let selectedRole = "all";
+
+    function updateFacultyCards() {
+      const query = facultySearch.value.trim().toLowerCase();
+      facultyCards.forEach((card) => {
+        const role = card.getAttribute("data-role");
+        const content = card.textContent.toLowerCase();
+        const roleMatches = selectedRole === "all" || role === selectedRole;
+        const textMatches = content.includes(query);
+        card.style.display = roleMatches && textMatches ? "block" : "none";
+      });
+    }
+
+    facultySearch.addEventListener("input", updateFacultyCards);
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedRole = btn.getAttribute("data-role");
+        updateFacultyCards();
+      });
+    });
+
+    // 2. Research Publications Search Filter
+    const pubSearch = document.getElementById("pubSearch");
+    const pubItems = document.querySelectorAll("#pubList li");
+
+    pubSearch.addEventListener("input", () => {
+      const term = pubSearch.value.trim().toLowerCase();
+      pubItems.forEach((item) => {
+        item.style.display = item.textContent.toLowerCase().includes(term) ? "list-item" : "none";
+      });
+    });
+
+    // 3. Contact Form Validation & Feedback
+    const contactForm = document.getElementById("contactForm");
+    const formFeedback = document.getElementById("formFeedback");
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById("yourName").value.trim();
+      const email = document.getElementById("yourEmail").value.trim();
+      const message = document.getElementById("yourMessage").value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (name.length < 2) {
+        formFeedback.style.color = "#b91c1c";
+        formFeedback.textContent = "Please enter your full name (at least 2 characters).";
+        return;
+      }
+
+      if (!emailPattern.test(email)) {
+        formFeedback.style.color = "#b91c1c";
+        formFeedback.textContent = "Please enter a valid email address.";
+        return;
+      }
+
+      if (message.length < 5) {
+        formFeedback.style.color = "#b91c1c";
+        formFeedback.textContent = "Please enter a message or appointment request (at least 5 characters).";
+        return;
+      }
+
+      formFeedback.style.color = "#15803d";
+      formFeedback.textContent = "Message submitted successfully! Thank you for reaching out.";
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
